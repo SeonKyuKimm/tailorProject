@@ -1,0 +1,11 @@
+.btns{
+    width : 120px;
+    height  :50px;
+    border : 1px solid #9CA3AF;
+    border-radius: 5%;
+}
+
+.btns:hover {
+    color: #16171D;
+    background-color: #9CA3AF;
+}
