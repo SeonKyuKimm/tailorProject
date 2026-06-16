@@ -13,7 +13,7 @@ function MainPg() {
     return (
         <>
             <div class="main">
-                <span className="ormm">
+                <span>
                     <img className="ormm" src={DarangShi}></img>
                     <h1>제주</h1>
                 </span>

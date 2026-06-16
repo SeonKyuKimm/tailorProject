@@ -17,29 +17,33 @@ import { useNavigate } from "react-router-dom"
 function Login() {
     
     const [usrId, setUsrId] = useState("");
-    const [usrPw, setUsrPw] = useState("");
+    const [usrPwd, setUsrPwd] = useState("");
     const navigate = useNavigate();
     
     const handleLogin = async () => {
         try {
             const res = await api.post("/api/auth/login", {
                 usrId,
-                usrPw
+                usrPwd
             })
             navigate("/main")
             //console.log(res.data)
         } catch (e) {
-                console.log(e);
+                if(e.response.status == 401) {
+                    alert("아이디 또는 비밀번호를 확인해주세요");
+                } else if(e.response.status == 500){
+                    alert("알 수 없는 서버 에러가 발생하였습니다. 관리자에게 문의해주세요.");
+                }
         }
     }
 
   return (
     <>
         <div id="center" >
-            {/* 로고 사진 */}
-            <div >
+             
+            {/*<div >
                 <img src={suitFabric} className="base" alt="" />
-            </div>
+            </div>로고 사진 */}
             <h2>Login</h2>
             <input className="inputs"
                    type="text"
@@ -50,8 +54,8 @@ function Login() {
             <input className="inputs"
                    type="password"
                    placeholder=" Password"
-                   value={usrPw}
-                   onChange={(e) => setUsrPw(e.target.value)} />
+                   value={usrPwd}
+                   onChange={(e) => setUsrPwd(e.target.value)} />
             <div>
                 <p> Social Login</p>
                 &nbsp;
